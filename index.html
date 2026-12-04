@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check how long a password would resist an attacker, see if it has leaked, and generate a strong passphrase. Runs entirely in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.pwnedpasswords.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Passcheck</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3a5f'/%3E%3Cpath d='M11 15v-3a5 5 0 0 1 10 0v3' stroke='white' stroke-width='2.5' fill='none'/%3E%3Crect x='8' y='15' width='16' height='11' rx='2.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#password" data-i18n="label">Password to test</a>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M11 15v-3a5 5 0 0 1 10 0v3"/><rect x="8" y="15" width="16" height="11" rx="2.5"/></svg>
+      <span>Passcheck</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="tagline">How long would your password really hold?</h1>
+      <p data-i18n="intro"></p>
+    </section>
+
+    <section class="card checker" aria-labelledby="pw-label">
+      <label id="pw-label" for="password" data-i18n="label"></label>
+      <div class="field">
+        <input id="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="placeholder">
+        <button type="button" id="toggle" class="ghost" aria-controls="password" aria-pressed="false"></button>
+      </div>
+
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+
+      <dl class="stats">
+        <div><dt data-i18n="length"></dt><dd id="stat-length">0</dd></div>
+        <div><dt data-i18n="charset"></dt><dd id="stat-charset">0</dd></div>
+        <div><dt data-i18n="entropy"></dt><dd><span id="stat-bits">0</span> <span data-i18n="bits"></span></dd></div>
+      </dl>
+
+      <div class="columns">
+        <div>
+          <h2 data-i18n="timesTitle"></h2>
+          <ul class="times" id="times"></ul>
+        </div>
+        <div>
+          <h2 data-i18n="weakTitle"></h2>
+          <ul class="weak" id="weak"></ul>
+        </div>
+      </div>
+
+      <div class="breach">
+        <div>
+          <h2 data-i18n="breachTitle"></h2>
+          <p class="muted" data-i18n="breachInfo"></p>
+        </div>
+        <button type="button" id="breach-btn" class="secondary" disabled data-i18n="breachBtn"></button>
+        <p id="breach-result" class="breach-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card generator" aria-labelledby="gen-title">
+      <h2 id="gen-title" class="big" data-i18n="genTitle"></h2>
+      <p class="muted" data-i18n="genIntro"></p>
+
+      <output id="phrase" class="phrase" for="words separator capitalize number"></output>
+      <p class="muted small" id="gen-bits"></p>
+
+      <div class="controls">
+        <label class="range"><span data-i18n="words"></span> <b id="words-value">5</b>
+          <input id="words" type="range" min="3" max="8" value="5">
+        </label>
+        <label><span data-i18n="separator"></span>
+          <select id="separator">
+            <option value="-">-</option><option value=".">.</option><option value="_">_</option><option value=" ">␣</option>
+          </select>
+        </label>
+        <label class="check"><input id="capitalize" type="checkbox" checked> <span data-i18n="capitalize"></span></label>
+        <label class="check"><input id="number" type="checkbox" checked> <span data-i18n="number"></span></label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="generate" class="primary" data-i18n="generate"></button>
+        <button type="button" id="copy" class="secondary" data-i18n="copy"></button>
+        <button type="button" id="use" class="ghost" data-i18n="test"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><span data-i18n="footer"></span> <a href="https://github.com/shaaiimaaa/passcheck">github.com/shaaiimaaa/passcheck</a></p>
+  </footer>
+</body>
+</html>
